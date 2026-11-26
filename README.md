@@ -11,3 +11,5 @@ python -m unittest discover -s tests -v
 ```
 
 三个入口各有 normal/failure fixture；`demo` 按优先级、排队、借用、故障顺序运行。测试使用独立临时库并打印本仓模块路径。业务时刻固定于样例，真实身份认证与网关集成超出边界。
+
+`probe` records completions or timeouts for a synthetic offline service. `slo` evaluates a configured nearest-rank percentile of completions and reports timeout coverage separately. Try `python -m flowcourt slo --db service.sqlite --fixture fixtures/slo_normal.json` and replay the same local database.

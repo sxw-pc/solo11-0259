@@ -1,0 +1,62 @@
+[
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "obs-fast",
+    "service": "api",
+    "id": "fast",
+    "at": 1,
+    "latency": 4,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "slo",
+    "op": "evaluate",
+    "event_id": "first",
+    "service": "api",
+    "start": 0,
+    "stop": 10,
+    "percent": 90,
+    "limit": 8
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "obs-attempt-censored",
+    "service": "api",
+    "id": "attempt-censored",
+    "at": 2,
+    "latency": 5,
+    "kind": "timeout"
+  },
+  {
+    "subsystem": "slo",
+    "op": "evaluate",
+    "event_id": "censored",
+    "service": "api",
+    "start": 0,
+    "stop": 10,
+    "percent": 90,
+    "limit": 8
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "obs-slow",
+    "service": "api",
+    "id": "slow",
+    "at": 3,
+    "latency": 12,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "slo",
+    "op": "evaluate",
+    "event_id": "second",
+    "service": "api",
+    "start": 0,
+    "stop": 10,
+    "percent": 90,
+    "limit": 8
+  }
+]
