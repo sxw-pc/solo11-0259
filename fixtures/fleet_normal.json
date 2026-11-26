@@ -1,0 +1,4 @@
+[
+  {"op":"provision","event_id":"fleet-x","id":"node-x","zone":"x","capacity":1,"at":10},
+  {"op":"retire","event_id":"fleet-retire","id":"node-x","at":12}
+]

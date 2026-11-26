@@ -12,9 +12,13 @@ CREATE TABLE IF NOT EXISTS burst_pools(id TEXT PRIMARY KEY,donor TEXT,capacity I
 CREATE TABLE IF NOT EXISTS borrow_ledger(id TEXT PRIMARY KEY,pool TEXT,tenant TEXT,lease TEXT,cost INTEGER,state TEXT);
 CREATE TABLE IF NOT EXISTS completion_receipts(id TEXT PRIMARY KEY,lease TEXT,attempt INTEGER,result TEXT,at INTEGER);
 CREATE TABLE IF NOT EXISTS seat_maintenance(id TEXT PRIMARY KEY,seat TEXT,start INTEGER,end INTEGER,owner TEXT,state TEXT);
+CREATE TABLE IF NOT EXISTS gateways(id TEXT PRIMARY KEY,revision INTEGER,capacity INTEGER,healthy INTEGER,observed_at INTEGER);
+CREATE TABLE IF NOT EXISTS traffic_rollouts(service TEXT PRIMARY KEY,revision INTEGER);
+CREATE TABLE IF NOT EXISTS traffic_assignments(service TEXT,gateway TEXT,units INTEGER,PRIMARY KEY(service,gateway));
+CREATE TABLE IF NOT EXISTS fleet_nodes(seat TEXT PRIMARY KEY,zone TEXT,provisioned_at INTEGER);
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsystem TEXT,event_id TEXT UNIQUE,payload TEXT,result TEXT);
 '''
-TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','seat_maintenance']
+TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','seat_maintenance','gateways','traffic_rollouts','traffic_assignments','fleet_nodes']
 def connect(path):
     db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
 def one(db,sql,args=()):
@@ -34,8 +38,8 @@ def act(db,sub,x,handler):
         db.execute('INSERT INTO events(subsystem,event_id,payload,result) VALUES(?,?,?,?)',(sub,x['event_id'],body,json.dumps(result,sort_keys=True,ensure_ascii=False)))
         return result
 def replay(path):
-    from . import priority,queue,budget,maintenance
-    a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run,'maintenance':maintenance.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
+    from . import priority,queue,budget,maintenance,traffic,fleet
+    a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run,'maintenance':maintenance.run,'traffic':traffic.run,'fleet':fleet.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
     for i,e in enumerate(events,1):
         got=handlers[e['subsystem']](b,json.loads(e['payload']))
         if got!=json.loads(e['result']):errors.append({'event':i})

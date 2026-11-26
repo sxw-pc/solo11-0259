@@ -17,3 +17,10 @@ python -m unittest discover -s tests -v
 ```sh
 python -m flowcourt maintenance --db demo.sqlite --fixture fixtures/maintenance_normal.json
 ```
+
+`traffic` 接收网关健康与容量观察，按当前观察批准单服务流量版本。`fleet` 可离线开通区域执行席，空闲席可退役，两者的事件都参与重放。
+
+```sh
+python -m flowcourt traffic --db demo.sqlite --fixture fixtures/traffic_normal.json
+python -m flowcourt fleet --db demo.sqlite --fixture fixtures/fleet_normal.json
+```

@@ -1,0 +1,6 @@
+[
+  {"op":"observe","event_id":"gx","id":"x","revision":1,"capacity":2,"healthy":true,"at":10},
+  {"op":"observe","event_id":"gy","id":"y","revision":1,"capacity":2,"healthy":false,"at":10},
+  {"op":"publish","event_id":"bad-rollout","service":"api","revision":1,"targets":{"x":1,"y":1},"demand":2},
+  {"op":"publish","event_id":"good-rollout","service":"api","revision":1,"targets":{"x":2},"demand":2}
+]
