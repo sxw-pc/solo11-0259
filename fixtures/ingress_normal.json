@@ -1,0 +1,10 @@
+[
+  {"subsystem":"traffic","op":"observe","event_id":"edge-x","id":"x","revision":1,"capacity":3,"healthy":true,"at":1},
+  {"subsystem":"traffic","op":"observe","event_id":"edge-y","id":"y","revision":1,"capacity":3,"healthy":true,"at":1},
+  {"subsystem":"traffic","op":"publish","event_id":"edge-rollout","service":"api","revision":1,"targets":{"x":1,"y":1},"demand":2},
+  {"op":"open","event_id":"open-a","id":"a","service":"api","gateway":"x"},
+  {"op":"open","event_id":"open-b","id":"b","service":"api","gateway":"x"},
+  {"op":"request","event_id":"request-a","id":"a"},
+  {"subsystem":"traffic","op":"observe","event_id":"edge-x-down","id":"x","revision":2,"capacity":3,"healthy":false,"at":10},
+  {"op":"request","event_id":"request-a-down","id":"a"}
+]

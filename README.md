@@ -24,3 +24,5 @@ python -m flowcourt maintenance --db demo.sqlite --fixture fixtures/maintenance_
 python -m flowcourt traffic --db demo.sqlite --fixture fixtures/traffic_normal.json
 python -m flowcourt fleet --db demo.sqlite --fixture fixtures/fleet_normal.json
 ```
+
+`ingress` 模拟边缘会话。开会话时消耗实际发布的目标配额，后续请求受网关观察健康状态约束，关闭会话归还分配。可运行 `python -m flowcourt ingress --db demo.sqlite --fixture fixtures/ingress_normal.json`。
