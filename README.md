@@ -26,3 +26,5 @@ python -m flowcourt fleet --db demo.sqlite --fixture fixtures/fleet_normal.json
 ```
 
 `ingress` 模拟边缘会话。开会话时消耗实际发布的目标配额，后续请求受网关观察健康状态约束，关闭会话归还分配。可运行 `python -m flowcourt ingress --db demo.sqlite --fixture fixtures/ingress_normal.json`。
+
+`capacity` 用实际在役执行席观测区域容量，并对尚未超出有效期的等待样本生成扩容建议。可运行 `python -m flowcourt capacity --db demo.sqlite --fixture fixtures/capacity_normal.json`。

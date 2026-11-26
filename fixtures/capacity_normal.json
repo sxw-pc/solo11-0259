@@ -1,0 +1,10 @@
+[
+  {"subsystem":"fleet","op":"provision","event_id":"capacity-x","id":"node-x","zone":"east","capacity":2,"at":1},
+  {"op":"observe","event_id":"sample-1","id":"s1","zone":"east","at":2,"waiting":4},
+  {"op":"recommend","event_id":"recommend-1","zone":"east","at":3,"max_age":3},
+  {"subsystem":"fleet","op":"retire","event_id":"capacity-retire","id":"node-x","at":4},
+  {"subsystem":"fleet","op":"provision","event_id":"capacity-y","id":"node-y","zone":"east","capacity":3,"at":5},
+  {"op":"observe","event_id":"sample-2","id":"s2","zone":"east","at":6,"waiting":4},
+  {"op":"recommend","event_id":"recommend-2","zone":"east","at":7,"max_age":3},
+  {"op":"recommend","event_id":"recommend-stale","zone":"east","at":10,"max_age":3}
+]
