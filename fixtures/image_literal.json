@@ -1,0 +1,136 @@
+[
+  {
+    "event_id": "layer-1",
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "west",
+    "entries": [
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v1"
+      },
+      {
+        "kind": "put",
+        "path": "agent/site",
+        "data": "west"
+      },
+      {
+        "kind": "put",
+        "path": "agent/a",
+        "data": "stale"
+      },
+      {
+        "kind": "put",
+        "path": "agent/b",
+        "data": "stale"
+      }
+    ]
+  },
+  {
+    "event_id": "layer-2",
+    "subsystem": "image",
+    "op": "install",
+    "id": "west",
+    "layer": "west",
+    "if_revision": 0
+  },
+  {
+    "event_id": "layer-3",
+    "subsystem": "image",
+    "op": "read",
+    "id": "west"
+  },
+  {
+    "event_id": "layer-4",
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "east",
+    "entries": [
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v1"
+      },
+      {
+        "kind": "put",
+        "path": "agent/site",
+        "data": "east"
+      },
+      {
+        "kind": "put",
+        "path": "agent/c",
+        "data": "stale"
+      },
+      {
+        "kind": "put",
+        "path": "agent/d",
+        "data": "stale"
+      }
+    ]
+  },
+  {
+    "event_id": "layer-5",
+    "subsystem": "image",
+    "op": "install",
+    "id": "east",
+    "layer": "east",
+    "if_revision": 0
+  },
+  {
+    "event_id": "layer-6",
+    "subsystem": "image",
+    "op": "read",
+    "id": "east"
+  },
+  {
+    "event_id": "layer-7",
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "delta",
+    "entries": [
+      {
+        "kind": "opaque",
+        "path": "agent"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v2"
+      },
+      {
+        "kind": "put",
+        "path": "agent/site",
+        "data": "west"
+      }
+    ]
+  },
+  {
+    "event_id": "layer-8",
+    "subsystem": "image",
+    "op": "install",
+    "id": "west",
+    "layer": "delta",
+    "if_revision": 1
+  },
+  {
+    "event_id": "layer-9",
+    "subsystem": "image",
+    "op": "read",
+    "id": "west"
+  },
+  {
+    "event_id": "layer-10",
+    "subsystem": "image",
+    "op": "install",
+    "id": "east",
+    "layer": "delta",
+    "if_revision": 1
+  },
+  {
+    "event_id": "layer-11",
+    "subsystem": "image",
+    "op": "read",
+    "id": "east"
+  }
+]

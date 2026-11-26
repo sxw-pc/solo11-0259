@@ -11,3 +11,5 @@ python -m unittest discover -s tests -v
 ```
 
 三个入口各有 normal/failure fixture；`demo` 按优先级、排队、借用、故障顺序运行。测试使用独立临时库并打印本仓模块路径。业务时刻固定于样例，真实身份认证与网关集成超出边界。
+
+The `layer` and `image` commands install small synthetic, in-database file trees. Layers have ordered puts, exact removals and opaque directory operations. `python -B -m flowcourt image --db lab.sqlite --fixture fixtures/image_opaque.json` demonstrates installation on two different bases, and `python -B -m flowcourt replay --db lab.sqlite` verifies the persistent images. Paths are model keys and do not touch the host file system.
