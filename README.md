@@ -11,3 +11,9 @@ python -m unittest discover -s tests -v
 ```
 
 三个入口各有 normal/failure fixture；`demo` 按优先级、排队、借用、故障顺序运行。测试使用独立临时库并打印本仓模块路径。业务时刻固定于样例，真实身份认证与网关集成超出边界。
+
+`maintenance` 提供离线席位维护日历。维护窗口为左闭右开，有效预订会拒绝重叠派发。在维护开始前可以取消预订，业务回执与事件重放保留取消状态。
+
+```sh
+python -m flowcourt maintenance --db demo.sqlite --fixture fixtures/maintenance_normal.json
+```

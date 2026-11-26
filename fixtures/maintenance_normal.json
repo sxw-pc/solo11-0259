@@ -1,0 +1,8 @@
+[
+  {"subsystem":"queue","op":"seat","event_id":"calendar-seat","id":"cal-seat","capacity":2,"generation":1},
+  {"op":"reserve","event_id":"reserve-a","id":"a","seat":"cal-seat","start":20,"end":25,"at":10,"owner":"ops"},
+  {"op":"reserve","event_id":"reserve-overlap","id":"bad","seat":"cal-seat","start":24,"end":28,"at":10,"owner":"ops"},
+  {"subsystem":"queue","op":"dispatch","event_id":"blocked","id":"lease-for-busy-seat","seat":"cal-seat","holder":"w","at":17,"expires":21},
+  {"op":"cancel","event_id":"cancel-a","id":"a","at":18},
+  {"op":"calendar","event_id":"calendar","seat":"cal-seat"}
+]

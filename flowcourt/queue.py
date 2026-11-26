@@ -1,5 +1,6 @@
 import hashlib,json
 from .store import act,one,many
+from .maintenance import closed_for
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 def handle(db,x):
     op=x['op']
@@ -25,6 +26,9 @@ def handle(db,x):
     if op=='dispatch':
         seat=one(db,'SELECT * FROM queue_seats WHERE id=?',(x['seat'],))
         if not seat or seat['state']!='active' or x['expires']<=x['at']:return {'decision':'seat_unavailable'}
+        closure = closed_for(db, seat['id'], x['at'], x['expires'])
+        if closure:
+            return {'decision':'seat_maintenance', 'booking':closure['id']}
         occupied=one(db,"SELECT COUNT(*) n FROM dispatch_leases WHERE seat=? AND status='active'",(x['seat'],))['n']
         if occupied>=seat['capacity']:return {'decision':'seat_full'}
         candidates=many(db,"SELECT t.*,COALESCE(f.served,0) served FROM request_tickets t LEFT JOIN fairness_cursors f ON f.tenant=t.tenant WHERE t.status='waiting' AND t.deadline>=? ORDER BY t.priority DESC,served ASC,t.submitted ASC,t.id ASC",(x['at'],))
