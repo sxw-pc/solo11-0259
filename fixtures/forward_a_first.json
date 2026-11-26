@@ -1,0 +1,162 @@
+[
+  {
+    "event_id": "net-1",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "B",
+    "state": "up"
+  },
+  {
+    "event_id": "net-2",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "A",
+    "state": "up"
+  },
+  {
+    "event_id": "net-3",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "U",
+    "state": "up"
+  },
+  {
+    "event_id": "net-4",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "V",
+    "state": "up"
+  },
+  {
+    "event_id": "net-5",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "U",
+    "state": "up"
+  },
+  {
+    "event_id": "net-6",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "V",
+    "state": "up"
+  },
+  {
+    "event_id": "net-7",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "A",
+    "routes": {
+      "U": "B",
+      "V": "V"
+    }
+  },
+  {
+    "event_id": "net-8",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "B",
+    "routes": {
+      "U": "U",
+      "V": "A"
+    }
+  },
+  {
+    "event_id": "net-9",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "U"
+  },
+  {
+    "event_id": "net-10",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "V"
+  },
+  {
+    "event_id": "net-11",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "A",
+    "routes": {
+      "U": "U",
+      "V": "B"
+    }
+  },
+  {
+    "event_id": "net-12",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "U"
+  },
+  {
+    "event_id": "net-13",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "V"
+  },
+  {
+    "event_id": "net-14",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "B",
+    "routes": {
+      "U": "A",
+      "V": "V"
+    }
+  },
+  {
+    "event_id": "net-15",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "U"
+  },
+  {
+    "event_id": "net-16",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "V"
+  },
+  {
+    "event_id": "net-17",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "U",
+    "state": "down"
+  },
+  {
+    "event_id": "net-18",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "U"
+  },
+  {
+    "event_id": "net-19",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "U",
+    "state": "up"
+  },
+  {
+    "event_id": "net-20",
+    "subsystem": "forward",
+    "op": "trace",
+    "source": "A",
+    "destination": "U"
+  }
+]

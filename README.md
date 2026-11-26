@@ -11,3 +11,5 @@ python -m unittest discover -s tests -v
 ```
 
 三个入口各有 normal/failure fixture；`demo` 按优先级、排队、借用、故障顺序运行。测试使用独立临时库并打印本仓模块路径。业务时刻固定于样例，真实身份认证与网关集成超出边界。
+
+The `topology` and `forward` commands simulate directed links and full-table next-hop updates offline. `forward.install` replaces one router's table; `forward.trace` follows the currently installed tables and reports delivery, missing routes, down links, or loops. For example, `python -m flowcourt forward --db fabric.sqlite --fixture fixtures/forward_a_first.json` runs both synthetic subsystems and can be checked with `python -m flowcourt replay --db fabric.sqlite`.
