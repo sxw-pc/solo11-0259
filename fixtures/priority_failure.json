@@ -1,0 +1,1 @@
+[{"op":"exception","event_id":"bad-exc","id":"bad","tenant":"b","action":"write","level":7,"expires":40,"at":20,"approver":"platform"},{"op":"contract","event_id":"ca2","tenant":"a","generation":2,"share":0,"priority":1,"expires":100,"at":20,"approver":"platform"}]

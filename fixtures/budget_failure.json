@@ -1,0 +1,1 @@
+[{"op":"complete","event_id":"late-l1","id":"late-l1","lease":"l1","attempt":1,"holder":"worker-1","result":"success","at":50},{"op":"freeze_pool","event_id":"freeze","id":"pool-b","generation":2},{"op":"timeout","event_id":"no-timeout","lease":"l3","at":40}]

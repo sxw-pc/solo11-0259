@@ -1,0 +1,1 @@
+[{"op":"submit","event_id":"t1-conflict","id":"t1","tenant":"a","action":"write","body":{"item":999},"deadline":80,"at":21},{"op":"submit","event_id":"t4","id":"t4","tenant":"a","action":"write","body":{"item":4},"deadline":80,"at":21},{"op":"dispatch","event_id":"l4","id":"l4","seat":"seat-1","holder":"worker-4","at":22,"expires":30}]
