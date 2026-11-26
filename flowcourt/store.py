@@ -13,9 +13,12 @@ CREATE TABLE IF NOT EXISTS borrow_ledger(id TEXT PRIMARY KEY,pool TEXT,tenant TE
 CREATE TABLE IF NOT EXISTS completion_receipts(id TEXT PRIMARY KEY,lease TEXT,attempt INTEGER,result TEXT,at INTEGER);
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsystem TEXT,event_id TEXT UNIQUE,payload TEXT,result TEXT);
 '''
-TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts']
+TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','link_readings','link_statements','link_payments']
 def connect(path):
-    db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
+    db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA)
+    from . import linkmeter, linkinvoice
+    db.executescript(linkmeter.SCHEMA + linkinvoice.SCHEMA)
+    return db
 def one(db,sql,args=()):
     row=db.execute(sql,args).fetchone();return dict(row) if row else None
 def many(db,sql,args=()):return [dict(row) for row in db.execute(sql,args)]
@@ -33,8 +36,8 @@ def act(db,sub,x,handler):
         db.execute('INSERT INTO events(subsystem,event_id,payload,result) VALUES(?,?,?,?)',(sub,x['event_id'],body,json.dumps(result,sort_keys=True,ensure_ascii=False)))
         return result
 def replay(path):
-    from . import priority,queue,budget
-    a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
+    from . import priority,queue,budget,linkmeter,linkinvoice
+    a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run,'linkmeter':linkmeter.run,'linkinvoice':linkinvoice.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
     for i,e in enumerate(events,1):
         got=handlers[e['subsystem']](b,json.loads(e['payload']))
         if got!=json.loads(e['result']):errors.append({'event':i})

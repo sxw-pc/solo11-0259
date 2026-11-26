@@ -1,0 +1,137 @@
+[
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "a-0",
+    "circuit": "a",
+    "bucket": 0,
+    "revision": 1,
+    "units": 9
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "a-1",
+    "circuit": "a",
+    "bucket": 1,
+    "revision": 1,
+    "units": 9
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "a-2",
+    "circuit": "a",
+    "bucket": 2,
+    "revision": 1,
+    "units": 0
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "a-3",
+    "circuit": "a",
+    "bucket": 3,
+    "revision": 1,
+    "units": 0
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "b-0",
+    "circuit": "b",
+    "bucket": 0,
+    "revision": 1,
+    "units": 0
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "b-1",
+    "circuit": "b",
+    "bucket": 1,
+    "revision": 1,
+    "units": 0
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "b-2",
+    "circuit": "b",
+    "bucket": 2,
+    "revision": 1,
+    "units": 9
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "b-3",
+    "circuit": "b",
+    "bucket": 3,
+    "revision": 1,
+    "units": 9
+  },
+  {
+    "op": "issue",
+    "id": "initial",
+    "circuits": [
+      "a",
+      "b"
+    ],
+    "start": 0,
+    "end": 4,
+    "percentile": 75,
+    "rate": 2,
+    "event_id": "first"
+  },
+  {
+    "op": "pay",
+    "event_id": "payment",
+    "id": "initial",
+    "payer": "lab",
+    "amount": 18
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "fix-0",
+    "circuit": "b",
+    "bucket": 0,
+    "revision": 2,
+    "units": 9
+  },
+  {
+    "subsystem": "linkmeter",
+    "op": "record",
+    "event_id": "fix-1",
+    "circuit": "b",
+    "bucket": 1,
+    "revision": 2,
+    "units": 9
+  },
+  {
+    "op": "issue",
+    "id": "subsequent",
+    "circuits": [
+      "a",
+      "b"
+    ],
+    "start": 0,
+    "end": 4,
+    "percentile": 75,
+    "rate": 2,
+    "event_id": "second"
+  },
+  {
+    "op": "read",
+    "id": "initial",
+    "event_id": "prior-read"
+  },
+  {
+    "op": "pay",
+    "event_id": "repeat-payment",
+    "id": "initial",
+    "payer": "lab",
+    "amount": 18
+  }
+]
