@@ -1,9 +1,9 @@
 import argparse,json
 from pathlib import Path
 from .store import connect,replay,many
-from . import priority,queue,budget,topology,forward
+from . import priority,queue,budget,topology,forward,diagnostic
 def main():
-    p=argparse.ArgumentParser();p.add_argument('command',choices=['priority','queue','budget','topology','forward','demo','replay','report']);p.add_argument('--db',default='demo.sqlite');p.add_argument('--fixture');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('command',choices=['priority','queue','budget','topology','forward','diagnostic','demo','replay','report']);p.add_argument('--db',default='demo.sqlite');p.add_argument('--fixture');a=p.parse_args()
     if a.command=='replay':result=replay(a.db)
     else:
         db=connect(a.db)
@@ -14,7 +14,7 @@ def main():
             result=[]
             for path in paths:
                 default=path.name.split('_')[0] if a.command=='demo' else a.command
-                modules={'priority':priority,'queue':queue,'budget':budget,'topology':topology,'forward':forward}
+                modules={'priority':priority,'queue':queue,'budget':budget,'topology':topology,'forward':forward,'diagnostic':diagnostic}
                 result.append({'fixture':str(path),'outcomes':[modules[x.get('subsystem',default)].run(db,x) for x in json.loads(path.read_text(encoding='utf8'))]})
         db.close()
     print(json.dumps(result,ensure_ascii=False,indent=2))

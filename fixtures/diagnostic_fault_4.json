@@ -1,0 +1,159 @@
+[
+  {
+    "event_id": "diag-1",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "B",
+    "state": "up"
+  },
+  {
+    "event_id": "diag-2",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "C",
+    "state": "up"
+  },
+  {
+    "event_id": "diag-3",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "D",
+    "target": "E",
+    "state": "up"
+  },
+  {
+    "event_id": "diag-4",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "F",
+    "target": "G",
+    "state": "down"
+  },
+  {
+    "event_id": "diag-5",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "A",
+    "routes": {
+      "C": "B",
+      "B": "B"
+    }
+  },
+  {
+    "event_id": "diag-6",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "B",
+    "routes": {
+      "C": "C"
+    }
+  },
+  {
+    "event_id": "diag-7",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "D",
+    "routes": {
+      "E": "E"
+    }
+  },
+  {
+    "event_id": "diag-8",
+    "subsystem": "forward",
+    "op": "install",
+    "router": "F",
+    "routes": {
+      "G": "G"
+    }
+  },
+  {
+    "event_id": "diag-9",
+    "subsystem": "diagnostic",
+    "op": "attach",
+    "meter": "wide",
+    "source": "A",
+    "destination": "C"
+  },
+  {
+    "event_id": "diag-10",
+    "subsystem": "diagnostic",
+    "op": "attach",
+    "meter": "near",
+    "source": "A",
+    "destination": "B"
+  },
+  {
+    "event_id": "diag-11",
+    "subsystem": "diagnostic",
+    "op": "attach",
+    "meter": "east",
+    "source": "D",
+    "destination": "E"
+  },
+  {
+    "event_id": "diag-12",
+    "subsystem": "diagnostic",
+    "op": "attach",
+    "meter": "spare",
+    "source": "F",
+    "destination": "G"
+  },
+  {
+    "event_id": "diag-13",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "wide"
+  },
+  {
+    "event_id": "diag-14",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "near"
+  },
+  {
+    "event_id": "diag-15",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "east"
+  },
+  {
+    "event_id": "diag-16",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "spare"
+  },
+  {
+    "event_id": "diag-17",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "F",
+    "target": "G",
+    "state": "up"
+  },
+  {
+    "event_id": "diag-18",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "wide"
+  },
+  {
+    "event_id": "diag-19",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "near"
+  },
+  {
+    "event_id": "diag-20",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "east"
+  },
+  {
+    "event_id": "diag-21",
+    "subsystem": "diagnostic",
+    "op": "measure",
+    "meter": "spare"
+  }
+]
