@@ -1,0 +1,104 @@
+[
+  {
+    "subsystem": "volume",
+    "event_id": "v1",
+    "op": "pool",
+    "pool": "hot",
+    "byte_limit": 16
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v2",
+    "op": "pool",
+    "pool": "cold",
+    "byte_limit": 4
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v3",
+    "op": "create",
+    "id": "source",
+    "pool": "hot",
+    "size": 4
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v4",
+    "op": "write",
+    "id": "source",
+    "if_revision": 1,
+    "offset": 0,
+    "data_hex": "01020304"
+  },
+  {
+    "subsystem": "snapshot",
+    "event_id": "v5",
+    "op": "capture",
+    "id": "s1",
+    "volume": "source",
+    "if_revision": 2
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v6",
+    "op": "write",
+    "id": "source",
+    "if_revision": 2,
+    "offset": 2,
+    "data_hex": "09"
+  },
+  {
+    "subsystem": "snapshot",
+    "event_id": "v7",
+    "op": "capture",
+    "id": "s2",
+    "volume": "source",
+    "if_revision": 3
+  },
+  {
+    "subsystem": "snapshot",
+    "event_id": "v8",
+    "op": "restore",
+    "id": "s1",
+    "target_volume": "restored",
+    "target_pool": "cold"
+  },
+  {
+    "subsystem": "snapshot",
+    "event_id": "v9",
+    "op": "restore",
+    "id": "s2",
+    "target_volume": "second",
+    "target_pool": "cold"
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v10",
+    "op": "read",
+    "id": "restored"
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v11",
+    "op": "read",
+    "id": "source"
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v12",
+    "op": "usage",
+    "pool": "hot"
+  },
+  {
+    "subsystem": "snapshot",
+    "event_id": "v13",
+    "op": "drop",
+    "id": "s2"
+  },
+  {
+    "subsystem": "volume",
+    "event_id": "v14",
+    "op": "usage",
+    "pool": "hot"
+  }
+]
