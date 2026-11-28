@@ -15,8 +15,10 @@ CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsyste
 CREATE TABLE IF NOT EXISTS storage_pools(name TEXT PRIMARY KEY,byte_limit INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS volume_images(id TEXT PRIMARY KEY,pool TEXT NOT NULL,revision INTEGER NOT NULL,data BLOB NOT NULL);
 CREATE TABLE IF NOT EXISTS volume_snapshots(id TEXT PRIMARY KEY,source TEXT NOT NULL,pool TEXT NOT NULL,source_revision INTEGER NOT NULL,data BLOB NOT NULL,digest TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS volume_install_receipts(batch TEXT,id TEXT,mode TEXT,read_offset INTEGER,read_hex TEXT,write_offset INTEGER,write_hex TEXT,PRIMARY KEY(batch,id));
+CREATE TABLE IF NOT EXISTS volume_install_batches(batch_key TEXT PRIMARY KEY,event_id TEXT,revision INTEGER,result TEXT);
 '''
-TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','storage_pools','volume_images','volume_snapshots']
+TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','storage_pools','volume_images','volume_snapshots','volume_install_receipts','volume_install_batches']
 def connect(path):
     db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
 def one(db,sql,args=()):
@@ -35,6 +37,10 @@ def act(db,sub,x,handler):
         result=handler(db,x)
         db.execute('INSERT INTO events(subsystem,event_id,payload,result) VALUES(?,?,?,?)',(sub,x['event_id'],body,json.dumps(result,sort_keys=True,ensure_ascii=False)))
         return result
+def install_receipts(db,batch):
+    return [dict(row) for row in db.execute(
+        'SELECT id,mode,read_offset,read_hex,write_offset,write_hex '
+        'FROM volume_install_receipts WHERE batch=? ORDER BY rowid',(batch,))]
 def replay(path):
     from . import priority,queue,budget,volume,snapshot
     a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run,'volume':volume.run,'snapshot':snapshot.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
