@@ -18,9 +18,18 @@ CREATE TABLE IF NOT EXISTS traffic_assignments(service TEXT,gateway TEXT,units I
 CREATE TABLE IF NOT EXISTS fleet_nodes(seat TEXT PRIMARY KEY,zone TEXT,provisioned_at INTEGER);
 CREATE TABLE IF NOT EXISTS ingress_sessions(id TEXT PRIMARY KEY,service TEXT,gateway TEXT,revision INTEGER,state TEXT);
 CREATE TABLE IF NOT EXISTS capacity_samples(id TEXT PRIMARY KEY,zone TEXT,at INTEGER,nodes INTEGER,units INTEGER,waiting INTEGER);
+CREATE TABLE IF NOT EXISTS seat_domains(seat TEXT PRIMARY KEY,domain TEXT);
+CREATE TABLE IF NOT EXISTS seat_capabilities(seat TEXT,shard TEXT,PRIMARY KEY(seat,shard));
+CREATE TABLE IF NOT EXISTS shard_primaries(shard TEXT PRIMARY KEY,seat TEXT);
+CREATE TABLE IF NOT EXISTS capacity_catalog(id TEXT PRIMARY KEY,zone TEXT,domain TEXT,shard TEXT,cost INTEGER,lead INTEGER,state TEXT);
+CREATE TABLE IF NOT EXISTS takeover_contracts(id TEXT PRIMARY KEY,zone TEXT,mode TEXT,sample TEXT,at INTEGER,state TEXT);
+CREATE TABLE IF NOT EXISTS failure_commitments(contract TEXT,failure TEXT,shard TEXT,from_seat TEXT,to_seat TEXT,ordering INTEGER,state TEXT,PRIMARY KEY(contract,failure,shard));
+CREATE TABLE IF NOT EXISTS capacity_orders(contract TEXT,seat TEXT,zone TEXT,domain TEXT,shard TEXT,cost INTEGER,state TEXT,PRIMARY KEY(contract,seat));
+CREATE TABLE IF NOT EXISTS takeover_runs(id TEXT PRIMARY KEY,contract TEXT,failure TEXT,at INTEGER,state TEXT);
+CREATE TABLE IF NOT EXISTS takeover_baseline(contract TEXT,shard TEXT,seat TEXT,PRIMARY KEY(contract,shard));
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsystem TEXT,event_id TEXT UNIQUE,payload TEXT,result TEXT);
 '''
-TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','seat_maintenance','gateways','traffic_rollouts','traffic_assignments','fleet_nodes','ingress_sessions','capacity_samples']
+TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','seat_maintenance','gateways','traffic_rollouts','traffic_assignments','fleet_nodes','ingress_sessions','capacity_samples','seat_domains','seat_capabilities','shard_primaries','capacity_catalog','takeover_contracts','failure_commitments','capacity_orders','takeover_runs','takeover_baseline']
 def connect(path):
     db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
 def one(db,sql,args=()):
