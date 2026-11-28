@@ -11,16 +11,24 @@ CREATE TABLE IF NOT EXISTS fairness_cursors(tenant TEXT PRIMARY KEY,served INTEG
 CREATE TABLE IF NOT EXISTS burst_pools(id TEXT PRIMARY KEY,donor TEXT,capacity INTEGER,available INTEGER,start INTEGER,expires INTEGER,generation INTEGER,state TEXT);
 CREATE TABLE IF NOT EXISTS borrow_ledger(id TEXT PRIMARY KEY,pool TEXT,tenant TEXT,lease TEXT,cost INTEGER,state TEXT);
 CREATE TABLE IF NOT EXISTS completion_receipts(id TEXT PRIMARY KEY,lease TEXT,attempt INTEGER,result TEXT,at INTEGER);
-CREATE TABLE IF NOT EXISTS image_layers(id TEXT PRIMARY KEY,entries TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS installed_images(id TEXT PRIMARY KEY,revision INTEGER NOT NULL,tree TEXT NOT NULL,digest TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS image_layers(id TEXT PRIMARY KEY,entries TEXT NOT NULL,mandate TEXT,scope TEXT);
+CREATE TABLE IF NOT EXISTS installed_images(id TEXT PRIMARY KEY,revision INTEGER NOT NULL,tree TEXT NOT NULL,digest TEXT NOT NULL,family TEXT);
+CREATE TABLE IF NOT EXISTS install_confirmations(id TEXT PRIMARY KEY,image TEXT NOT NULL,update_id TEXT NOT NULL,layer TEXT NOT NULL,base_digest TEXT NOT NULL,revision INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsystem TEXT,event_id TEXT UNIQUE,payload TEXT,result TEXT);
 '''
-TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','image_layers','installed_images']
+TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','image_layers','installed_images','install_confirmations']
 def connect(path):
-    db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
+    db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA)
+    # Additive migration for databases created before layered, mandated installs existed.
+    cols={r['name'] for r in db.execute('PRAGMA table_info(image_layers)')}
+    if 'mandate' not in cols:db.execute('ALTER TABLE image_layers ADD COLUMN mandate TEXT')
+    if 'scope' not in cols:db.execute('ALTER TABLE image_layers ADD COLUMN scope TEXT')
+    cols={r['name'] for r in db.execute('PRAGMA table_info(installed_images)')}
+    if 'family' not in cols:db.execute('ALTER TABLE installed_images ADD COLUMN family TEXT')
+    return db
 def one(db,sql,args=()):
     row=db.execute(sql,args).fetchone();return dict(row) if row else None
-def many(db,sql,args=()):return [dict(row) for row in db.execute(sql,args)]
+def many(db,sql,args=()):return [dict(row) for row in db.execute(sql,args).fetchall()]
 @contextmanager
 def tx(db):
     db.execute('BEGIN IMMEDIATE')

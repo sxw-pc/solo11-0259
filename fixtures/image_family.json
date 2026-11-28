@@ -1,0 +1,356 @@
+[
+  {
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "base-west",
+    "entries": [
+      {
+        "kind": "put",
+        "path": "agent/a",
+        "data": "stale-a"
+      },
+      {
+        "kind": "put",
+        "path": "agent/b",
+        "data": "stale-b"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v1"
+      },
+      {
+        "kind": "put",
+        "path": "agent/site",
+        "data": "west-bytes"
+      },
+      {
+        "kind": "put",
+        "path": "etc/host",
+        "data": "keep"
+      }
+    ],
+    "event_id": "fam-1"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "west",
+    "layer": "base-west",
+    "if_revision": 0,
+    "family": "agent-line",
+    "event_id": "fam-2"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "west",
+    "event_id": "fam-3"
+  },
+  {
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "base-east",
+    "entries": [
+      {
+        "kind": "put",
+        "path": "agent/c",
+        "data": "stale-c"
+      },
+      {
+        "kind": "put",
+        "path": "agent/d",
+        "data": "stale-d"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v1"
+      },
+      {
+        "kind": "put",
+        "path": "agent/site",
+        "data": "east-bytes"
+      },
+      {
+        "kind": "put",
+        "path": "etc/host",
+        "data": "keep"
+      }
+    ],
+    "event_id": "fam-4"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "east",
+    "layer": "base-east",
+    "if_revision": 0,
+    "family": "agent-line",
+    "event_id": "fam-5"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "east",
+    "event_id": "fam-6"
+  },
+  {
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "base-north",
+    "entries": [
+      {
+        "kind": "put",
+        "path": "agent/a",
+        "data": "north-config-a"
+      },
+      {
+        "kind": "put",
+        "path": "agent/new-legacy",
+        "data": "stale-n"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v1"
+      },
+      {
+        "kind": "put",
+        "path": "agent/site.d/overrides",
+        "data": "north-overrides"
+      },
+      {
+        "kind": "put",
+        "path": "etc/host",
+        "data": "keep"
+      }
+    ],
+    "event_id": "fam-7"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "north",
+    "layer": "base-north",
+    "if_revision": 0,
+    "family": "agent-line",
+    "event_id": "fam-8"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "north",
+    "event_id": "fam-9"
+  },
+  {
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "family-v2",
+    "mandate": "family",
+    "family": "agent-line",
+    "entries": [
+      {
+        "kind": "scrub",
+        "path": "agent"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v2"
+      }
+    ],
+    "event_id": "fam-10"
+  },
+  {
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "west-v2",
+    "mandate": "base",
+    "base_digests": [
+      "971158821050d1cbaa4ed7a8c0c9580d54e04d5ca9ad4d9cb5a8368cda992709"
+    ],
+    "entries": [
+      {
+        "kind": "remove",
+        "path": "agent/a"
+      },
+      {
+        "kind": "remove",
+        "path": "agent/b"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v2"
+      }
+    ],
+    "event_id": "fam-11"
+  },
+  {
+    "subsystem": "layer",
+    "op": "publish",
+    "id": "east-v2",
+    "mandate": "base",
+    "base_digests": [
+      "6eb70ada43841bd6cec0df5e5e1d1790cb8e13cb4a910643b15f54fbc9a3074b"
+    ],
+    "entries": [
+      {
+        "kind": "remove",
+        "path": "agent/c"
+      },
+      {
+        "kind": "remove",
+        "path": "agent/d"
+      },
+      {
+        "kind": "put",
+        "path": "agent/run",
+        "data": "v2"
+      }
+    ],
+    "event_id": "fam-12"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "west",
+    "layer": "family-v2",
+    "if_revision": 1,
+    "update_id": "upd-west",
+    "family": "agent-line",
+    "base_digest": "971158821050d1cbaa4ed7a8c0c9580d54e04d5ca9ad4d9cb5a8368cda992709",
+    "retain": [
+      {
+        "path": "agent/site",
+        "sha256": "2ce66d3cb76c0c51443122f6857cfbc551069f52393f72c41778c2273648a77d"
+      },
+      {
+        "path": "etc/host",
+        "sha256": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    ],
+    "event_id": "fam-13"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "west",
+    "event_id": "fam-14"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "east",
+    "layer": "family-v2",
+    "if_revision": 1,
+    "update_id": "upd-east",
+    "family": "agent-line",
+    "base_digest": "6eb70ada43841bd6cec0df5e5e1d1790cb8e13cb4a910643b15f54fbc9a3074b",
+    "retain": [
+      {
+        "path": "agent/site",
+        "sha256": "a817862a5156fa026453b99dc6f82347530382c79e860cba8abf9cf1159b209b"
+      },
+      {
+        "path": "etc/host",
+        "sha256": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    ],
+    "event_id": "fam-15"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "east",
+    "event_id": "fam-16"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "north",
+    "layer": "west-v2",
+    "if_revision": 1,
+    "update_id": "upd-north-old",
+    "family": "agent-line",
+    "base_digest": "2d6f94a30067a6c3ac24cefb894213ba765026b68c900d117a3d052d8309fb08",
+    "retain": [
+      {
+        "path": "agent/a",
+        "sha256": "2baba0d95364b57ad682f749362c5083ef46cdde216a841356504bc95b2215a5"
+      },
+      {
+        "path": "agent/site.d/overrides",
+        "sha256": "34604cc2a410d2840a71580080e6086db026ad0b208cda7e9ad2a6c4a196eaeb"
+      },
+      {
+        "path": "etc/host",
+        "sha256": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    ],
+    "event_id": "fam-17"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "north",
+    "event_id": "fam-18"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "north",
+    "layer": "family-v2",
+    "if_revision": 1,
+    "update_id": "upd-north-bad",
+    "family": "agent-line",
+    "base_digest": "2d6f94a30067a6c3ac24cefb894213ba765026b68c900d117a3d052d8309fb08",
+    "retain": [
+      {
+        "path": "agent/a",
+        "sha256": "36fe0749d9451b1ce226e0b367be9d6e055cc4c68f255bc6fc93242a45d336af"
+      },
+      {
+        "path": "agent/site.d/overrides",
+        "sha256": "34604cc2a410d2840a71580080e6086db026ad0b208cda7e9ad2a6c4a196eaeb"
+      },
+      {
+        "path": "etc/host",
+        "sha256": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    ],
+    "event_id": "fam-19"
+  },
+  {
+    "subsystem": "image",
+    "op": "install",
+    "id": "north",
+    "layer": "family-v2",
+    "if_revision": 1,
+    "update_id": "upd-north",
+    "family": "agent-line",
+    "base_digest": "2d6f94a30067a6c3ac24cefb894213ba765026b68c900d117a3d052d8309fb08",
+    "retain": [
+      {
+        "path": "agent/a",
+        "sha256": "2baba0d95364b57ad682f749362c5083ef46cdde216a841356504bc95b2215a5"
+      },
+      {
+        "path": "agent/site.d/overrides",
+        "sha256": "34604cc2a410d2840a71580080e6086db026ad0b208cda7e9ad2a6c4a196eaeb"
+      },
+      {
+        "path": "etc/host",
+        "sha256": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f"
+      }
+    ],
+    "event_id": "fam-20"
+  },
+  {
+    "subsystem": "image",
+    "op": "read",
+    "id": "north",
+    "event_id": "fam-21"
+  }
+]
