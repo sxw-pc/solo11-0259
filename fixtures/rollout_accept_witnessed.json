@@ -1,0 +1,29 @@
+[
+  {
+    "subsystem": "rollout",
+    "op": "accept",
+    "event_id": "accept-witnessed-batch1",
+    "mode": "witnessed",
+    "batch": "batch-1",
+    "services": {
+      "ingest": "ingest",
+      "shape": "shape",
+      "archive": "archive"
+    },
+    "start": 0,
+    "stop": 50,
+    "percent": 75,
+    "limit": 8,
+    "witnesses": [
+      {
+        "id": "w-chain-4",
+        "batch": "batch-1",
+        "chain": {
+          "ingest": "i4",
+          "shape": "s4",
+          "archive": "a4"
+        }
+      }
+    ]
+  }
+]

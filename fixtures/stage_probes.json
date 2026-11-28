@@ -1,0 +1,152 @@
+[
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-i1",
+    "service": "ingest",
+    "id": "i1",
+    "at": 1,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-i2",
+    "service": "ingest",
+    "id": "i2",
+    "at": 2,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-i3",
+    "service": "ingest",
+    "id": "i3",
+    "at": 3,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-i4",
+    "service": "ingest",
+    "id": "i4",
+    "at": 4,
+    "latency": 10,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-s1",
+    "service": "shape",
+    "id": "s1",
+    "at": 21,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-s2",
+    "service": "shape",
+    "id": "s2",
+    "at": 22,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-s3",
+    "service": "shape",
+    "id": "s3",
+    "at": 23,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-s4",
+    "service": "shape",
+    "id": "s4",
+    "at": 24,
+    "latency": 10,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-a1",
+    "service": "archive",
+    "id": "a1",
+    "at": 41,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-a2",
+    "service": "archive",
+    "id": "a2",
+    "at": 42,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-a3",
+    "service": "archive",
+    "id": "a3",
+    "at": 43,
+    "latency": 1,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "probe",
+    "op": "record",
+    "event_id": "probe-a4",
+    "service": "archive",
+    "id": "a4",
+    "at": 44,
+    "latency": 10,
+    "kind": "completed"
+  },
+  {
+    "subsystem": "slo",
+    "op": "evaluate",
+    "event_id": "slo-ingest",
+    "service": "ingest",
+    "start": 0,
+    "stop": 50,
+    "percent": 75,
+    "limit": 8
+  },
+  {
+    "subsystem": "slo",
+    "op": "evaluate",
+    "event_id": "slo-shape",
+    "service": "shape",
+    "start": 0,
+    "stop": 50,
+    "percent": 75,
+    "limit": 8
+  },
+  {
+    "subsystem": "slo",
+    "op": "evaluate",
+    "event_id": "slo-archive",
+    "service": "archive",
+    "start": 0,
+    "stop": 50,
+    "percent": 75,
+    "limit": 8
+  }
+]

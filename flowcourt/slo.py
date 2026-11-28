@@ -1,5 +1,5 @@
 """Compute a sample latency objective from completed synthetic probes."""
-from .store import act, many
+from .store import act, many, nearest_rank
 
 
 def handle(db, command):
@@ -13,8 +13,7 @@ def handle(db, command):
     ages=[row['latency'] for row in records if row['kind']=='completed']
     if not ages:
         return {'decision':'slo_probe_required','timeouts':len(records)}
-    nearest_rank=(len(ages)*percent+99)//100
-    percentile=ages[nearest_rank-1]
+    percentile=nearest_rank(ages,percent)
     return {'decision':'latency_objective_met' if percentile<=limit else 'latency_objective_missed',
             'latency':percentile,'completions':len(ages),'timeouts':len(records)-len(ages)}
 
