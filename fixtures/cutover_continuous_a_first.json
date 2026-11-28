@@ -1,0 +1,301 @@
+[
+  {
+    "event_id": "co-link-1",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "B",
+    "state": "up"
+  },
+  {
+    "event_id": "co-link-2",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "A",
+    "state": "up"
+  },
+  {
+    "event_id": "co-link-3",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "U",
+    "state": "up"
+  },
+  {
+    "event_id": "co-link-4",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "A",
+    "target": "V",
+    "state": "up"
+  },
+  {
+    "event_id": "co-link-5",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "U",
+    "state": "up"
+  },
+  {
+    "event_id": "co-link-6",
+    "subsystem": "topology",
+    "op": "link",
+    "source": "B",
+    "target": "V",
+    "state": "up"
+  },
+  {
+    "event_id": "co-plan",
+    "subsystem": "cutover",
+    "op": "plan",
+    "plan_id": "p1",
+    "mandate": "continuous",
+    "routers": [
+      "A",
+      "B"
+    ],
+    "destinations": [
+      "U",
+      "V"
+    ],
+    "swap_order": [
+      "A",
+      "B"
+    ],
+    "protected_dest": "V",
+    "allow_gate": false,
+    "initial_routes": {
+      "A": {
+        "U": "B",
+        "V": "V"
+      },
+      "B": {
+        "U": "U",
+        "V": "A"
+      }
+    },
+    "target_routes": {
+      "A": {
+        "U": "U",
+        "V": "B"
+      },
+      "B": {
+        "U": "A",
+        "V": "V"
+      }
+    },
+    "in_flight": [
+      {
+        "packet_id": "old-u",
+        "destination": "U",
+        "generation": "old",
+        "ingress": "A",
+        "current_node": "B"
+      },
+      {
+        "packet_id": "old-v",
+        "destination": "V",
+        "generation": "old",
+        "ingress": "B",
+        "current_node": "A"
+      },
+      {
+        "packet_id": "old-pinned",
+        "destination": "U",
+        "generation": "old",
+        "ingress": "A",
+        "current_node": "A"
+      }
+    ]
+  },
+  {
+    "event_id": "co-admit-1",
+    "subsystem": "cutover",
+    "op": "admit",
+    "plan_id": "p1",
+    "packet_id": "new-u-a",
+    "ingress": "A",
+    "destination": "U"
+  },
+  {
+    "event_id": "co-admit-2",
+    "subsystem": "cutover",
+    "op": "admit",
+    "plan_id": "p1",
+    "packet_id": "new-v-b",
+    "ingress": "B",
+    "destination": "V"
+  },
+  {
+    "event_id": "co-move-nua-0",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-u-a"
+  },
+  {
+    "event_id": "co-move-nvb-0",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-v-b"
+  },
+  {
+    "event_id": "co-hop-delayed-0",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "old-u"
+  },
+  {
+    "event_id": "co-adv-0",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-adv-1",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-adv-1-repeat",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-hop-pinned",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "old-pinned"
+  },
+  {
+    "event_id": "co-hop-protected",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "old-v"
+  },
+  {
+    "event_id": "co-adv-1c",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-admit-3",
+    "subsystem": "cutover",
+    "op": "admit",
+    "plan_id": "p1",
+    "packet_id": "new-mid",
+    "ingress": "A",
+    "destination": "U"
+  },
+  {
+    "event_id": "co-adv-2",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-hop-delayed-1",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "old-u"
+  },
+  {
+    "event_id": "co-adv-2-wait",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-hop-pinned-2",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "old-pinned"
+  },
+  {
+    "event_id": "co-adv-2b",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-admit-4",
+    "subsystem": "cutover",
+    "op": "admit",
+    "plan_id": "p1",
+    "packet_id": "new-v-a",
+    "ingress": "A",
+    "destination": "V"
+  },
+  {
+    "event_id": "co-move-mid-0",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-mid"
+  },
+  {
+    "event_id": "co-move-nva-0",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-v-a"
+  },
+  {
+    "event_id": "co-move-nva-1",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-v-a"
+  },
+  {
+    "event_id": "co-move-nva-2",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-v-a"
+  },
+  {
+    "event_id": "co-move-nua-1",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-u-a"
+  },
+  {
+    "event_id": "co-move-nvb-1",
+    "subsystem": "cutover",
+    "op": "hop",
+    "plan_id": "p1",
+    "packet_id": "new-v-b"
+  },
+  {
+    "event_id": "co-adv-3",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-adv-4",
+    "subsystem": "cutover",
+    "op": "advance",
+    "plan_id": "p1"
+  },
+  {
+    "event_id": "co-status",
+    "subsystem": "cutover",
+    "op": "status",
+    "plan_id": "p1"
+  }
+]

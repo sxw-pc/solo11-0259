@@ -13,9 +13,12 @@ CREATE TABLE IF NOT EXISTS borrow_ledger(id TEXT PRIMARY KEY,pool TEXT,tenant TE
 CREATE TABLE IF NOT EXISTS completion_receipts(id TEXT PRIMARY KEY,lease TEXT,attempt INTEGER,result TEXT,at INTEGER);
 CREATE TABLE IF NOT EXISTS fabric_links(source TEXT NOT NULL,target TEXT NOT NULL,state TEXT NOT NULL,PRIMARY KEY(source,target));
 CREATE TABLE IF NOT EXISTS forwarding_tables(router TEXT PRIMARY KEY,routes TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS cutover_plans(plan_id TEXT PRIMARY KEY,mandate TEXT NOT NULL,phase TEXT NOT NULL,routers TEXT NOT NULL,destinations TEXT NOT NULL,swap_order TEXT NOT NULL,protected_dest TEXT,initial_routes TEXT NOT NULL,target_routes TEXT NOT NULL,gate_state TEXT NOT NULL,queue_seq INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS cutover_entries(plan_id TEXT NOT NULL,router TEXT NOT NULL,destination TEXT NOT NULL,generation TEXT NOT NULL,next_hop TEXT NOT NULL,kind TEXT NOT NULL,PRIMARY KEY(plan_id,router,destination,generation));
+CREATE TABLE IF NOT EXISTS cutover_packets(packet_id TEXT NOT NULL,plan_id TEXT NOT NULL,destination TEXT NOT NULL,generation TEXT,ingress TEXT NOT NULL,current_node TEXT NOT NULL,status TEXT NOT NULL,visited TEXT NOT NULL,blocked_target TEXT,queue_order INTEGER,PRIMARY KEY(plan_id,packet_id));
 CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,subsystem TEXT,event_id TEXT UNIQUE,payload TEXT,result TEXT);
 '''
-TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','fabric_links','forwarding_tables']
+TABLES=['tenant_contracts','action_costs','priority_exceptions','queue_seats','request_tickets','dispatch_leases','fairness_cursors','burst_pools','borrow_ledger','completion_receipts','fabric_links','forwarding_tables','cutover_plans','cutover_entries','cutover_packets']
 def connect(path):
     db=sqlite3.connect(path,isolation_level=None);db.row_factory=sqlite3.Row;db.execute('PRAGMA busy_timeout=5000');db.executescript(SCHEMA);return db
 def one(db,sql,args=()):
@@ -35,8 +38,8 @@ def act(db,sub,x,handler):
         db.execute('INSERT INTO events(subsystem,event_id,payload,result) VALUES(?,?,?,?)',(sub,x['event_id'],body,json.dumps(result,sort_keys=True,ensure_ascii=False)))
         return result
 def replay(path):
-    from . import priority,queue,budget,topology,forward
-    a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run,'topology':topology.run,'forward':forward.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
+    from . import priority,queue,budget,topology,forward,cutover
+    a=connect(path);b=connect(':memory:');handlers={'priority':priority.run,'queue':queue.run,'budget':budget.run,'topology':topology.run,'forward':forward.run,'cutover':cutover.run};errors=[];events=many(a,'SELECT * FROM events ORDER BY seq')
     for i,e in enumerate(events,1):
         got=handlers[e['subsystem']](b,json.loads(e['payload']))
         if got!=json.loads(e['result']):errors.append({'event':i})
